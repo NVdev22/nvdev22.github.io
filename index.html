@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="v-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes on FaceOnLive: Remote Identity Verification in Practice</title>
+<meta name="description" content="Personal notes on FaceOnLive, a KYC tool that checks a selfie against an ID document, with liveness, face match, AML screening and manual review.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="NVdev22">
+<link rel="canonical" href="https://nvdev22.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="Notes on FaceOnLive: Remote Identity Verification in Practice">
+<meta property="og:description" content="Personal notes on FaceOnLive, a KYC tool that checks a selfie against an ID document, with liveness, face match, AML screening and manual review.">
+<meta property="og:url" content="https://nvdev22.github.io/">
+<meta property="og:image" content="/assets/og-index.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://nvdev22.github.io/#site", "name": "FaceOnLive notes", "url": "https://nvdev22.github.io/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it replace a human reviewer?", "acceptedAnswer": {"@type": "Answer", "text": "No. Borderline cases such as worn documents, bad photos or twins still need a person to look at them."}}, {"@type": "Question", "name": "What stops someone using a photo of a photo?", "acceptedAnswer": {"@type": "Answer", "text": "A liveness check runs on the selfie and rejects photo-of-photo and screen replay attempts. A failed attempt is stopped before the face match is considered."}}]}, {"@type": "SoftwareApplication", "name": "FaceOnLive", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://faceonlive.com", "description": "Personal notes on FaceOnLive, a KYC tool that checks a selfie against an ID document, with liveness, face match, AML screening and manual review.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/" aria-current="page">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>What I learned checking selfies against ID documents with FaceOnLive</h1>
+<p class="lead">Onboarding a customer you never meet is awkward. You need to know the person is real, present and the same one on the ID they uploaded. These are my working notes on how FaceOnLive handles that, and where it still needs a human.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=NVdev22">Read my full setup notes</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Handles passports, national IDs, driver licences and residence permits</li><li>Liveness check rejects a photo of a photo and screen replays</li><li>Manual review stays in the loop for hard cases</li></ul>
+</div></div>
+<main id="main"><section class="block"><div class="wrap"><h2 id="s0">The basic flow, as I understand it</h2><p>The user takes a selfie and photographs an identity document. The tool reads the document, then compares the face on it with the selfie.</p><p>That is the whole idea. Most of the work is in the details around it.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Documents it accepts</h2><p>Four types are covered: passport, national ID, driver licence and residence permit. That matches what most onboarding teams actually see in a normal week.</p><p>I would still test with the specific countries you serve before trusting any list.</p><ul><li>Passport</li><li>National ID card</li><li>Driver licence</li><li>Residence permit</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s2">Liveness and the face match</h2><p>Liveness is there to catch someone holding up a printed photo or replaying a video on a screen. If that check fails, the attempt is rejected before the face match matters.</p><p>The face match then compares the live selfie with the portrait on the document. Two separate questions get answered: is this a real person, and is it the right person.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Screening and how it gets delivered</h2><p>AML, PEP and sanctions screening is part of the onboarding step rather than a separate purchase. That keeps the identity check and the risk check in one pass.</p><p>It comes as an API or an SDK for web and mobile apps. The buyers I would expect are fintech, crypto, marketplaces, gaming, telecom and HR onboarding.</p></div></section><section class="block"><div class="wrap"><h2 id="s4">Where it struggles</h2><p>Very old documents are a weak spot. So are glare, cropped document photos and poor lighting, which are mostly user mistakes but still cause failures.</p><p>Identical twins are a known hard case for any face match. For all of these I would keep manual review in the process and not treat the automated result as final.</p><ul><li>Very old documents</li><li>Glare or cropped photos</li><li>Poor lighting</li><li>Identical twins</li></ul></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Does it replace a human reviewer?</summary><p>No. Borderline cases such as worn documents, bad photos or twins still need a person to look at them.</p></details><details><summary>What stops someone using a photo of a photo?</summary><p>A liveness check runs on the selfie and rejects photo-of-photo and screen replay attempts. A failed attempt is stopped before the face match is considered.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by NVdev22. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

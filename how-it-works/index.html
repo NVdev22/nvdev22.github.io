@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="v-editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FaceOnLive Works: Selfie and ID Checks, Step by Step</title>
+<meta name="description" content="Notes on how FaceOnLive checks a person remotely: capture the ID, take a selfie, test liveness, match faces, screen against watchlists, review edge cases.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="NVdev22">
+<link rel="canonical" href="https://nvdev22.github.io/how-it-works/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="How FaceOnLive Works: Selfie and ID Checks, Step by Step">
+<meta property="og:description" content="Notes on how FaceOnLive checks a person remotely: capture the ID, take a selfie, test liveness, match faces, screen against watchlists, review edge cases.">
+<meta property="og:url" content="https://nvdev22.github.io/how-it-works/">
+<meta property="og:image" content="/assets/og-guide.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://nvdev22.github.io/#site", "name": "FaceOnLive notes", "url": "https://nvdev22.github.io/how-it-works/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "/how-it-works/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does screening happen as a separate project?", "acceptedAnswer": {"@type": "Answer", "text": "No. AML, PEP and sanctions screening is part of the onboarding flow, so it runs after the identity checks without a second integration."}}, {"@type": "Question", "name": "What happens when a photo is too poor to read?", "acceptedAnswer": {"@type": "Answer", "text": "The customer is asked to retake it. If the problem persists, for example with an old document or heavy glare, the case can go to manual review."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>How a Selfie and an ID Document Become a Verified Customer</h1>
+<p class="lead">FaceOnLive checks that a person is real, present, and the same one shown on their ID. These notes follow one verification from the first screen to the final decision.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=NVdev22">Try the verification flow</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Handles passports, national IDs, driver licences and residence permits</li><li>Liveness test rejects a photo of a photo and a screen replay</li><li>AML, PEP and sanctions screening sits in the same onboarding flow</li></ul>
+</div></div>
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">What the document check looks at</a></li><li><a href="#s1">Why liveness comes before matching</a></li><li><a href="#s2">Where it struggles</a></li><li><a href="#s3">Fitting it into your product</a></li></ol></nav><h2 id="s0">What the document check looks at</h2><p>The first job is to read the document and decide whether it is usable. That means pulling out the name, date of birth and document number, and looking for signs of tampering.</p><p>A blurry or cropped photo gets in the way here, so the capture screen asks for a retake rather than guessing.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Why liveness comes before matching</h2><p>A face match only proves two images look alike. It does not prove the person is there, which is why the liveness test matters.</p><p>Without it, someone could hold up a stolen photo or play a video on a second screen. FaceOnLive is built to reject both.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Where it struggles</h2><p>Some inputs stay hard: very old documents, glare on the card, cropped photos and poor lighting. Identical twins are also a known weak spot for any face match.</p><p>That is why manual review stays in the loop. A person looks at the borderline cases instead of the system forcing a pass or a fail.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Fitting it into your product</h2><p>FaceOnLive is delivered as an API or an SDK for web and mobile apps. Teams in fintech, crypto, marketplaces, gaming, telecom and HR use it for KYC onboarding.</p><p>Most of the work on your side is deciding what happens after each outcome: approve, retry, or send to review.</p></div></section><section class="block"><div class="wrap"><h2>Step by step</h2><ol class="steps"><li><h3>Customer opens the verification flow</h3><p>Your app or website starts a session through the FaceOnLive API or SDK. The customer picks which document they will use.</p></li><li><h3>Capture the ID document</h3><p>The customer photographs the document with their phone or webcam. The system reads the printed data and checks the document looks genuine.</p></li><li><h3>Take a selfie with liveness</h3><p>The customer takes a live selfie. The liveness step tests whether a real person is in front of the camera, not a printed picture or a replayed screen.</p></li><li><h3>Match the face to the portrait</h3><p>The selfie is compared with the portrait printed on the document. The result is a match decision that your system can act on.</p></li><li><h3>Screen and route to review</h3><p>The person is checked against AML, PEP and sanctions lists. Clear cases pass through, and doubtful ones go to a human reviewer.</p></li></ol></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Does screening happen as a separate project?</summary><p>No. AML, PEP and sanctions screening is part of the onboarding flow, so it runs after the identity checks without a second integration.</p></details><details><summary>What happens when a photo is too poor to read?</summary><p>The customer is asked to retake it. If the problem persists, for example with an old document or heavy glare, the case can go to manual review.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by NVdev22. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
